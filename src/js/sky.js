@@ -178,15 +178,23 @@ export function createSky(canvas) {
     pctx.fillText(text, width / 2, plate.height / 2);
 
     const pixels = pctx.getImageData(0, 0, plate.width, plate.height).data;
-    const points = [];
-    const step = Math.max(3, Math.round(fontSize / 48));
-    for (let y = 0; y < plate.height; y += step) {
-      for (let x = 0; x < plate.width; x += step) {
-        if (pixels[(y * plate.width + x) * 4 + 3] > 128) points.push([x, y]);
+    const collect = (gap) => {
+      const found = [];
+      for (let y = 0; y < plate.height; y += gap) {
+        for (let x = 0; x < plate.width; x += gap) {
+          if (pixels[(y * plate.width + x) * 4 + 3] > 128) found.push([x, y]);
+        }
       }
+      return found;
+    };
+    // Too many stars for the device? Space them wider, so the whole shape stays covered.
+    const limit = smallScreen() ? 650 : 1100;
+    let step = 3;
+    let points = collect(step);
+    while (points.length > limit) {
+      step += 1;
+      points = collect(step);
     }
-    const limit = smallScreen() ? 520 : 1000;
-    points.sort(() => Math.random() - 0.5).length = Math.min(points.length, limit);
 
     wordStars = points.map(([x, y]) => {
       const angle = Math.random() * Math.PI * 2;
