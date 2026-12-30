@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>তোমার জন্য ছোট্ট একটা সারপ্রাইজ | শুভ নতুন বছর 2027 ❤️</title>
+    <meta name="description" content="কেউ একজন তোমার জন্য ছোট্ট একটা সারপ্রাইজ তৈরি করেছে। খুলে দেখো, আর স্বাগত জানাও 2027-কে।" />
+    <meta name="theme-color" content="#080914" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="তোমার জন্য ছোট্ট একটা সারপ্রাইজ | শুভ নতুন বছর 2027 ❤️" />
+    <meta property="og:description" content="কেউ একজন তোমার জন্য ছোট্ট একটা সারপ্রাইজ তৈরি করেছে..." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/images/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="তারা দিয়ে লেখা 2027" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&display=swap"
+    />
+    <link rel="stylesheet" href="/src/input.css" />
+    <script>
+      document.documentElement.classList.add('js', 'is-wrapped');
+    </script>
+    <script type="module" src="/src/js/main.js"></script>
+  </head>
+
+  <body class="font-sans text-base leading-relaxed text-white antialiased">
+    <!-- ═══ Backdrop: night sky that turns to dawn as you scroll ═══ -->
+    <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh overflow-hidden" aria-hidden="true">
+      <div class="absolute inset-0 bg-linear-to-b from-night via-night to-dusk"></div>
+      <div class="absolute -top-1/4 -left-1/4 size-[80vmax] animate-sway rounded-full bg-radial from-lilac/16 to-transparent to-65%"></div>
+      <div class="absolute -right-1/4 -bottom-1/4 size-[75vmax] animate-sway rounded-full bg-radial from-rose/13 to-transparent to-65% [animation-delay:-13s]"></div>
+      <div id="dawn" class="absolute inset-0 opacity-0"></div>
+      <canvas id="sky" class="absolute inset-0 size-full"></canvas>
+    </div>
+
+    <!-- Fireworks, hearts and confetti are drawn here, above everything -->
+    <canvas id="fx" class="pointer-events-none fixed inset-x-0 top-0 z-60 h-lvh w-full" aria-hidden="true"></canvas>
+    <div id="cursor-glow" class="pointer-events-none fixed top-0 left-0 z-0 -mt-48 -ml-48 size-96 rounded-full bg-radial from-lilac/12 to-transparent to-70% opacity-0" aria-hidden="true"></div>
+
+    <!-- ═══ Loader ═══ -->
+    <div id="loader" class="fixed inset-0 z-70 grid place-items-center bg-night" role="status">
+      <div class="flex flex-col items-center gap-5">
+        <svg class="size-14 text-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+          <path class="loader-heart" pathLength="1" d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8c0 3.6-2.5 7.1-9.5 12.1Z" />
+        </svg>
+        <p class="font-medium text-xl text-champagne">একটু অপেক্ষা করো...</p>
+      </div>
+    </div>
+
+    <!-- ═══ 1. Opening ═══ -->
+    <section id="gate" class="fixed inset-0 z-50 grid place-items-center overflow-hidden text-center" aria-labelledby="gate-title">
+      <svg id="gate-hills" class="absolute inset-x-0 bottom-0 h-[26svh] w-full" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#15172f" d="M0 130C180 60 330 70 520 128s330 40 480-14 300-62 440 6v140H0Z" />
+        <path fill="#0c0d1c" d="M0 196c220-64 420-28 640 4s480-54 800-20v80H0Z" />
+      </svg>
+
+      <div id="gate-copy" class="relative px-6 pb-[10svh]">
+        <h1 id="gate-title" class="glow-text font-semibold text-[clamp(2.7rem,1.4rem+6.2vw,6rem)] leading-tight short:text-6xl" data-gate>এই যে তুমি! ❤️</h1>
+        <p class="mx-auto mt-6 max-w-[22rem] text-lg text-balance text-mist sm:max-w-none sm:text-xl short:mt-3" data-gate>কেউ একজন তোমার জন্য ছোট্ট একটা সারপ্রাইজ তৈরি করেছে...</p>
+        <div class="mt-11 flex flex-col items-center gap-5 short:mt-6 short:gap-2" data-gate>
+          <div class="relative">
+            <span class="absolute -inset-5 animate-breathe rounded-full bg-rose/30 blur-2xl" aria-hidden="true"></span>
+            <button id="open-gift" type="button" class="btn relative text-lg">
+              <i data-lucide="gift" class="size-5"></i>
+              সারপ্রাইজটা খোলো
+            </button>
+          </div>
+          <button type="button" data-music aria-pressed="false" class="flex min-h-11 items-center gap-3 rounded-full px-4 text-sm text-mist transition-colors hover:text-white">
+            <span class="bars flex items-center gap-[3px]" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span data-music-label>মৃদু মিউজিক চালাও</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Words shown beneath the stars during the reveal -->
+    <div id="reveal-copy" class="pointer-events-none invisible fixed inset-x-6 top-[60svh] z-50 short:top-[66svh] text-center" aria-hidden="true">
+      <p id="reveal-name" class="font-semibold text-4xl text-champagne sm:text-5xl"></p>
+      <p id="reveal-greeting" class="mt-3 text-lg text-white sm:text-xl short:mt-0"></p>
+    </div>
+    <div id="flash" class="pointer-events-none fixed inset-0 z-50 bg-radial from-champagne via-rose/50 to-transparent to-75% opacity-0" aria-hidden="true"></div>
+
+    <!-- ═══ Header ═══ -->
+    <header id="site-header" class="fixed inset-x-0 top-0 z-40 pt-[max(0.75rem,env(safe-area-inset-top))]" data-needs-js>
+      <div class="glass mx-auto flex max-w-4xl items-center justify-between rounded-full py-1.5 pr-2 pl-5">
+        <a href="#countdown" class="flex min-h-11 min-w-11 items-center font-semibold text-lg text-champagne">2027</a>
+        <nav class="hidden md:block" aria-label="মূল মেনু">
+          <ul class="flex gap-1 text-sm" data-nav-list></ul>
+        </nav>
+        <div class="flex items-center">
+          <button type="button" data-music aria-pressed="false" class="icon-btn" aria-label="ব্যাকগ্রাউন্ড মিউজিক">
+            <span class="bars flex items-center gap-[3px]" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </button>
+          <button id="menu-button" type="button" class="icon-btn md:hidden" aria-label="মেনু" aria-expanded="false" aria-controls="mobile-menu">
+            <i data-lucide="menu" class="size-5"></i>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" class="mx-auto mt-2 max-w-4xl rounded-3xl border border-white/12 bg-dusk/95 p-3 shadow-2xl md:hidden" aria-label="মোবাইল মেনু" hidden>
+        <ul class="grid text-lg" data-nav-list></ul>
+      </nav>
+    </header>
+
+    <main id="content">
+      <noscript><p class="p-6 pt-10 text-center text-champagne">সারপ্রাইজটা দেখতে জাভাস্ক্রিপ্ট চালু থাকা দরকার। চালু করে পেজটা আবার লোড করো।</p></noscript>
+
+      <!-- ═══ 2. Countdown ═══ -->
+      <section id="countdown" class="relative grid min-h-svh place-items-center px-4 pt-24 pb-36 text-center squat:pt-20 squat:pb-28 sm:pt-28 sm:pb-40 short:pt-20 short:pb-20" tabindex="-1" aria-labelledby="countdown-title">
+        <div id="countdown-running" class="w-full max-w-4xl">
+          <h2 id="countdown-title" class="heading glow-text" data-reveal>নতুন বছর প্রায় এসে গেছে</h2>
+          <p class="mt-4 text-balance text-mist sm:text-lg short:mt-1 short:text-base" data-reveal>১ জানুয়ারি 2027, রাত ১২টা পর্যন্ত <span class="max-sm:block">(বাংলাদেশ সময়)</span></p>
+          <div id="timer" class="glass mt-9 squat:mt-5 grid grid-cols-2 rounded-[2rem] px-4 sm:mt-12 sm:grid-cols-4 sm:rounded-[2.5rem] sm:px-6 sm:py-12 short:mt-4 short:py-4" role="timer" data-reveal></div>
+        </div>
+        <div id="countdown-done" class="w-full max-w-4xl" hidden>
+          <p class="font-medium text-2xl text-champagne sm:text-4xl" data-done data-for-name></p>
+          <h2 id="done-title" class="glow-text mt-3 font-semibold text-[clamp(2.9rem,1.4rem+6.6vw,6.5rem)] leading-tight short:mt-1 short:text-6xl" data-done>শুভ নতুন বছর <span class="bg-linear-to-r from-lilac via-rose to-champagne bg-clip-text text-transparent [text-shadow:none]">2027!</span></h2>
+          <p id="celebration-message" class="mx-auto mt-7 min-h-[3.5em] max-w-xl text-balance short:mt-3 text-lg text-mist sm:min-h-[2em] sm:text-xl" data-done></p>
+          <button id="more-fireworks" type="button" class="btn mt-6" data-done><i data-lucide="sparkles" class="size-5"></i>আকাশটা রাঙিয়ে দাও</button>
+        </div>
+      </section>
+
+      <!-- ═══ 3. Memories ═══ -->
+      <section id="moments" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-36 short:py-16" tabindex="-1" aria-labelledby="moments-title">
+        <h2 id="moments-title" class="heading max-w-2xl" data-reveal>কিছু মুহূর্ত চিরকাল আগলে রাখার মতো...</h2>
+        <div id="memory-grid" class="mt-14 grid gap-y-16 sm:mt-20 md:grid-cols-12 md:gap-x-8 md:gap-y-24"></div>
+      </section>
+
+      <!-- ═══ 4. Letter ═══ -->
+      <section id="message" class="relative overflow-hidden px-5 py-20 sm:px-8 sm:py-44 short:py-16" tabindex="-1" aria-labelledby="message-title" data-watch>
+        <div id="drifting-hearts" class="pointer-events-none absolute inset-0 text-rose" aria-hidden="true"></div>
+        <div class="relative mx-auto max-w-3xl">
+          <h2 id="message-title" class="font-semibold text-[clamp(2.1rem,1.3rem+3.6vw,4rem)] leading-[1.35] text-balance text-champagne [text-shadow:0_0_36px_rgb(255_223_166/.4)]" data-reveal>মন থেকে তোমার জন্য কিছু কথা...</h2>
+          <div id="letter" class="mt-12 space-y-8 text-[clamp(1.35rem,1.1rem+1.2vw,2.05rem)] leading-[1.75]"></div>
+          <p id="sign-off" class="mt-14 font-semibold text-3xl leading-snug text-champagne sm:text-4xl" data-reveal></p>
+        </div>
+      </section>
+
+      <!-- ═══ 5. Gift ═══ -->
+      <section id="surprise" class="px-5 py-20 text-center sm:py-36 short:py-5" tabindex="-1" aria-labelledby="surprise-title">
+        <h2 id="surprise-title" class="heading glow-text" data-reveal>আরও একটা জিনিস আছে...</h2>
+        <div class="mx-auto mt-8 grid min-h-[25rem] short:mt-0 short:min-h-0 max-w-xl place-items-center *:col-start-1 *:row-start-1">
+          <button id="gift" type="button" class="group w-full max-w-[19rem] rounded-3xl transition-[scale] active:scale-97 short:max-w-[13.5rem]" aria-label="উপহারের বাক্সটা খোলো" data-reveal>
+            <svg class="w-full overflow-visible" viewBox="0 0 320 340" aria-hidden="true">
+              <defs>
+                <linearGradient id="g-box" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8a5cc4" /><stop offset="1" stop-color="#4a2c7c" /></linearGradient>
+                <linearGradient id="g-lid" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b283ea" /><stop offset="1" stop-color="#6d43a8" /></linearGradient>
+                <linearGradient id="g-ribbon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdfa6" /><stop offset="1" stop-color="#ff8fa3" /></linearGradient>
+                <linearGradient id="g-beam" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ffdfa6" stop-opacity=".9" /><stop offset="1" stop-color="#ffdfa6" stop-opacity="0" /></linearGradient>
+                <radialGradient id="g-glow"><stop stop-color="#ff8fa3" stop-opacity=".5" /><stop offset="1" stop-color="#ff8fa3" stop-opacity="0" /></radialGradient>
+              </defs>
+              <ellipse cx="160" cy="215" rx="190" ry="150" fill="url(#g-glow)" class="origin-center animate-breathe [transform-box:fill-box]" />
+              <g id="gift-body">
+                <path id="gift-beam" d="M72 160 10-60h300l-62 220Z" fill="url(#g-beam)" opacity="0" />
+                <path d="M62 158h196v134a14 14 0 0 1-14 14H76a14 14 0 0 1-14-14Z" fill="url(#g-box)" />
+                <path d="M62 158h196v16H62Z" fill="#080914" opacity=".28" />
+                <path d="M142 158h36v148h-36Z" fill="url(#g-ribbon)" />
+                <g id="gift-lid">
+                  <rect x="48" y="116" width="224" height="46" rx="10" fill="url(#g-lid)" />
+                  <path d="M142 116h36v46h-36Z" fill="url(#g-ribbon)" />
+                  <path d="M160 116C128 116 88 100 92 72c4-24 40-18 54 4 8 12 13 26 14 40Z" fill="#ff8fa3" />
+                  <path d="M160 116c32 0 72-16 68-44-4-24-40-18-54 4-8 12-13 26-14 40Z" fill="#ffb0a4" />
+                  <path d="M158 112c-18-4-46-14-46-32 0-10 18-8 28 6 8 10 14 18 18 26ZM162 112c18-4 46-14 46-32 0-10-18-8-28 6-8 10-14 18-18 26Z" fill="#080914" opacity=".25" />
+                  <rect x="146" y="98" width="28" height="24" rx="9" fill="#ffdfa6" />
+                </g>
+              </g>
+            </svg>
+            <span id="gift-hint" class="mt-2 inline-block text-mist transition-colors group-hover:text-white">খুলতে ট্যাপ করো</span>
+          </button>
+          <div id="gift-card" class="glass w-full rounded-[2rem] px-6 py-12 sm:px-12 sm:py-16 short:my-6 short:py-7" tabindex="-1" hidden>
+            <i data-lucide="heart" class="mx-auto size-9 fill-rose text-rose"></i>
+            <h3 id="gift-title" class="mt-6 short:mt-3 font-semibold text-[clamp(1.7rem,1.4rem+1.6vw,2.5rem)] leading-snug text-balance text-champagne"></h3>
+            <p id="gift-message" class="mx-auto mt-5 max-w-md text-lg text-balance sm:text-xl"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ 6. Response (saved to Supabase) ═══ -->
+      <section id="reply" class="px-4 py-20 sm:py-36 short:py-16" tabindex="-1" aria-labelledby="reply-title">
+        <div class="mx-auto max-w-2xl">
+          <div id="reply-intro" class="text-center">
+            <h2 id="reply-title" class="heading glow-text" data-reveal>যাওয়ার আগে...</h2>
+            <p class="mt-4 text-lg text-balance text-white/85" data-reveal>একটা কথা জানতে খুব ইচ্ছে করছে...</p>
+          </div>
+
+          <form id="response-form" name="new-year-response" method="POST" class="glass mt-12 space-y-8 max-md:bg-dusk/50 max-md:backdrop-blur-none short:bg-dusk/50 short:backdrop-blur-none rounded-[2rem] p-5 text-left sm:p-10" data-reveal>
+            <div>
+              <label for="f-name" class="mb-2.5 block font-medium">তোমার নাম <span class="font-normal text-mist">(না লিখলেও চলবে)</span></label>
+              <input id="f-name" class="field" type="text" name="name" autocomplete="given-name" maxlength="80" />
+            </div>
+
+            <fieldset aria-describedby="feeling-error">
+              <legend class="mb-3 font-medium">সারপ্রাইজটা তোমার কেমন লাগল?</legend>
+              <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="দারুণ লেগেছে" required /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">❤️</span>দারুণ লেগেছে</label>
+                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="হাসি ফুটেছে" /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">😊</span>হাসি ফুটেছে</label>
+                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="আবেগে ভেসেছি" /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">🥹</span>আবেগে ভেসেছি</label>
+                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="ভাষা নেই" /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">🤍</span>ভাষা নেই</label>
+              </div>
+              <p id="feeling-error" class="mt-2.5 text-sm text-rose" data-error="feeling" hidden></p>
+            </fieldset>
+
+            <div>
+              <label for="f-message" class="mb-2.5 block font-medium">আমার জন্য তোমার কিছু কথা</label>
+              <textarea id="f-message" class="field min-h-36 resize-y" name="message" rows="5" maxlength="3000" required aria-describedby="message-error"></textarea>
+              <p id="message-error" class="mt-2 text-sm text-rose" data-error="message" hidden></p>
+            </div>
+
+            <div>
+              <label for="f-wish" class="mb-2.5 block font-medium">2027 সালে তোমার একটা চাওয়া কী? <span class="font-normal text-mist">(না লিখলেও চলবে)</span></label>
+              <input id="f-wish" class="field" type="text" name="wish" maxlength="300" />
+            </div>
+
+            <p id="form-error" class="rounded-2xl border border-rose/50 bg-rose/12 px-5 py-4" role="alert" hidden></p>
+
+            <button id="form-submit" type="submit" class="btn w-full text-lg disabled:cursor-wait disabled:opacity-75">
+              <span data-idle class="inline-flex items-center gap-2.5"><i data-lucide="send" class="size-5"></i>আমাকে পাঠাও</span>
+              <span data-busy class="inline-flex items-center gap-2.5" hidden><i data-lucide="loader-circle" class="size-5 animate-spin"></i>পাঠানো হচ্ছে...</span>
+            </button>
+          </form>
+
+          <div id="form-success" class="glass mt-12 rounded-[2rem] px-6 py-16 text-center" tabindex="-1" hidden>
+            <svg class="mx-auto size-24 text-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+              <path id="success-heart" pathLength="1" stroke-dasharray="1" d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8c0 3.6-2.5 7.1-9.5 12.1Z" />
+            </svg>
+            <p class="mx-auto mt-7 max-w-md font-semibold text-3xl leading-snug text-balance sm:text-4xl">তোমার মনের কথা জানানোর জন্য ধন্যবাদ ❤️</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="relative mt-10 pt-32 pb-24 text-center sm:pb-10 short:pt-24">
+      <svg class="absolute inset-x-0 bottom-0 -z-1 h-full w-full" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#3a2247" d="M0 130C180 60 330 70 520 128s330 40 480-14 300-62 440 6v140H0Z" />
+        <path fill="#160f26" d="M0 196c220-64 420-28 640 4s480-54 800-20v80H0Z" />
+      </svg>
+      <p id="footer-text" class="relative px-6 font-medium text-xl sm:text-2xl text-champagne"></p>
+    </footer>
+
+    <!-- A little character that waves and points the way down -->
+    <button id="scroll-hint" type="button" class="fixed bottom-0 left-1/2 z-30 flex items-end" data-needs-js>
+      <svg class="h-28 w-auto squat:h-[5.5rem] short:h-16" viewBox="0 0 160 140" aria-hidden="true">
+        <path d="M14 140c0-30 22-46 56-46s56 16 56 46Z" fill="#8a5cc4" />
+        <path d="M46 97c6 12 42 12 48 0l6 4c-8 20-52 20-60 0Z" fill="#6d43a8" />
+        <path d="M60 114v14M80 114v14" stroke="#ffdfa6" stroke-width="3" stroke-linecap="round" />
+        <g id="hint-head">
+          <rect x="60" y="80" width="20" height="22" rx="9" fill="#dd9f7c" />
+          <circle cx="39" cy="64" r="6" fill="#f0b592" /><circle cx="101" cy="64" r="6" fill="#f0b592" />
+          <circle cx="70" cy="60" r="31" fill="#f6c3a2" />
+          <path d="M38 60C34 32 50 20 72 20c22 0 36 16 30 40-4-10-10-16-18-19-10 6-30 8-38 5-4 4-6 8-8 14Z" fill="#2b1d3f" />
+          <g id="hint-eyes" fill="#2b1d3f"><circle cx="59" cy="62" r="3.4" /><circle cx="82" cy="62" r="3.4" /></g>
+          <path d="M60 73c4 8 17 8 21 0Z" fill="#a83f58" />
+          <circle cx="51" cy="71" r="5" fill="#ff8fa3" opacity=".6" /><circle cx="90" cy="71" r="5" fill="#ff8fa3" opacity=".6" />
+        </g>
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M108 126 122 94" stroke="#9d6fd8" stroke-width="22" />
+          <g id="hint-hand" stroke="#f6c3a2">
+            <path d="M122 92 125 74" stroke-width="13" />
+            <path d="M126 62v4" stroke-width="21" />
+            <path d="M118 56 114 40M125 53V34M132 54 136 37M136 60 145 48M116 66 106 58" stroke-width="6.5" />
+          </g>
+        </g>
+      </svg>
+      <span class="mb-8 -ml-1 flex items-center gap-2 rounded-2xl rounded-bl-sm bg-white px-4 py-2.5 text-sm font-semibold whitespace-nowrap text-night shadow-xl squat:mb-5 short:mb-3 short:py-1.5">
+        <span id="scroll-hint-text"></span>
+        <i data-lucide="chevron-down" class="size-5 animate-bounce text-[#8a5cc4]"></i>
+      </span>
+    </button>
+
+    <button id="back-to-top" type="button" class="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-12 translate-y-4 place-items-center rounded-full border border-white/15 bg-dusk/85 opacity-0 transition duration-300 invisible hover:text-champagne data-[show=true]:visible data-[show=true]:translate-y-0 data-[show=true]:opacity-100" aria-label="ওপরে ফিরে যাও" data-needs-js>
+      <i data-lucide="arrow-up" class="size-5"></i>
+    </button>
+
+    <!-- ═══ Photo viewer ═══ -->
+    <dialog id="viewer" class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent text-white" aria-label="ছবি">
+      <div class="flex h-full flex-col items-center justify-center gap-6 p-4 sm:p-10">
+        <figure class="flex min-h-0 w-full flex-col items-center gap-5 text-center">
+          <img id="viewer-image" class="max-h-[68dvh] max-w-full min-h-0 rounded-2xl object-contain" alt="" />
+          <figcaption>
+            <p id="viewer-title" class="font-semibold text-2xl sm:text-3xl"></p>
+            <p id="viewer-caption" class="mt-1 text-mist"></p>
+          </figcaption>
+        </figure>
+        <div class="flex items-center gap-3">
+          <button type="button" class="icon-btn border border-white/20" data-viewer="prev" aria-label="আগের ছবি"><i data-lucide="chevron-left" class="size-5"></i></button>
+          <button type="button" class="icon-btn border border-white/20" data-viewer="close" aria-label="বন্ধ করো"><i data-lucide="x" class="size-5"></i></button>
+          <button type="button" class="icon-btn border border-white/20" data-viewer="next" aria-label="পরের ছবি"><i data-lucide="chevron-right" class="size-5"></i></button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
