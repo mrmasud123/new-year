@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { config } from './config.js';
+import { createFireshow } from './fireshow.js';
 import { $, $$, centerOf, el, fitCanvas, pick, random, reducedMotion, smallScreen } from './utils.js';
 
 // Rose petals and hearts modelled and rendered in Blender (blender/petals.py):
@@ -68,14 +69,20 @@ function startPetals(canvas) {
   };
 }
 
+/** Where the whole picture lies inside its frame, cropped edges included. */
+function coverOf(photo, image) {
+  const scale = Math.max(photo.clientWidth / image.naturalWidth, photo.clientHeight / image.naturalHeight);
+  const width = image.naturalWidth * scale;
+  const height = image.naturalHeight * scale;
+  const [px, py] = getComputedStyle(image).objectPosition.split(' ').map((value) => parseFloat(value) / 100);
+  return { width, height, left: (photo.clientWidth - width) * px, top: (photo.clientHeight - height) * py };
+}
+
 /** Cut the photo into tiles that line up exactly with the full picture. */
 function buildTiles(photo, image) {
   const width = photo.clientWidth;
   const height = photo.clientHeight;
-  const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
-  const w = image.naturalWidth * scale;
-  const h = image.naturalHeight * scale;
-  const [px, py] = getComputedStyle(image).objectPosition.split(' ').map((value) => parseFloat(value) / 100);
+  const cover = coverOf(photo, image);
   const columns = width > height ? 9 : 5;
   const rows = width > height ? 5 : 8;
   const tiles = [];
@@ -90,8 +97,8 @@ function buildTiles(photo, image) {
         width: `${Math.round(((column + 1) * width) / columns) - left + 1}px`, // +1 hides the seams
         height: `${Math.round(((row + 1) * height) / rows) - top + 1}px`,
         backgroundImage: `url("${image.src}")`,
-        backgroundSize: `${w}px ${h}px`,
-        backgroundPosition: `${(width - w) * px - left}px ${(height - h) * py - top}px`,
+        backgroundSize: `${cover.width}px ${cover.height}px`,
+        backgroundPosition: `${cover.left - left}px ${cover.top - top}px`,
       });
       tiles.push(tile);
     }
@@ -137,8 +144,33 @@ function animateGreeting(letters, effects) {
   return timeline;
 }
 
+/** Fireworks whose last sparks become the photo. Returns false where they can't be shown. */
+function prepareFireshow(portrait, photo, image) {
+  try {
+    const cover = coverOf(photo, image);
+    return createFireshow(portrait, image, { ...cover, left: cover.left + photo.offsetLeft, top: cover.top + photo.offsetTop });
+  } catch (error) {
+    console.warn('No fireworks before the photo:', error);
+    return false;
+  }
+}
+
+/** Without WebGL, the photo flies together from tiles instead. */
+function assembleTiles(photo, image) {
+  const { tiles, grid } = buildTiles(photo, image);
+  return gsap.timeline({ delay: 0.5 })
+    .from(tiles, {
+      z: () => random(500, 1100), x: () => random(-420, 420), y: () => random(-420, 420),
+      rotationX: () => random(-200, 200), rotationY: () => random(-200, 200),
+      duration: 2.2, ease: 'power3.out', stagger: { amount: 1.3, grid, from: 'edges' },
+    })
+    .from(tiles, { opacity: 0, duration: 0.5, ease: 'none', stagger: { amount: 1.3, grid, from: 'edges' } }, 0)
+    .set(image, { opacity: 1 })
+    .add(() => tiles.forEach((tile) => tile.remove()), '+=0.1');
+}
+
 /**
- * The full-page photo: it assembles in 3D, then floats under moving light.
+ * The full-page photo: it forms out of fireworks, then floats under moving light.
  * `onReady` runs once it is in place behind the video, or can't be shown at all.
  * `onShown` runs only if there is a photo. Resolves on "continue".
  */
@@ -169,10 +201,18 @@ export async function playPortrait({ effects, onReady, onShown }) {
     return;
   }
 
-  const stopPetals = startPetals($('#portrait-petals'));
-  const { tiles, grid } = buildTiles($('#portrait-photo'), image);
+  const photo = $('#portrait-photo');
   gsap.set(image, { opacity: 0 });
+  const show = prepareFireshow(portrait, photo, image);
   onReady();
+  if (show) {
+    await show.play();
+    gsap.to(image, { opacity: 1, duration: 0.9, ease: 'sine.inOut' });
+    show.reveal(1.3);
+  } else {
+    await assembleTiles(photo, image);
+  }
+  const stopPetals = startPetals($('#portrait-petals'));
 
   // Move the camera with the mouse or a finger, on top of its own slow drift.
   const turnY = gsap.quickTo('#portrait-tilt', 'rotationY', { duration: 1.2, ease: 'power3' });
@@ -183,25 +223,22 @@ export async function playPortrait({ effects, onReady, onShown }) {
   };
   window.addEventListener('pointermove', onMove, { passive: true });
 
+  // Both drifts start half-way, where the photo lies flat, and pick up speed gently.
   const loops = [
-    gsap.fromTo('#portrait-photo', { rotationY: -5, rotationX: 2 }, { rotationY: 5, rotationX: -2, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
-    gsap.fromTo('#portrait-photo', { z: -60 }, { z: 60, duration: 11, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
+    gsap.fromTo(photo, { rotationY: -5, rotationX: 2 }, { rotationY: 5, rotationX: -2, duration: 7, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
+    gsap.fromTo(photo, { z: -60 }, { z: 60, duration: 11, ease: 'sine.inOut', yoyo: true, repeat: -1 }),
   ];
+  loops.forEach((loop) => {
+    loop.progress(0.5);
+    gsap.fromTo(loop, { timeScale: 0.001 }, { timeScale: 1, duration: 3, delay: show ? 1.3 : 0, ease: 'sine.in' });
+  });
 
-  gsap.timeline({ delay: 0.5 })
-    .from(tiles, {
-      z: () => random(500, 1100), x: () => random(-420, 420), y: () => random(-420, 420),
-      rotationX: () => random(-200, 200), rotationY: () => random(-200, 200),
-      duration: 2.2, ease: 'power3.out', stagger: { amount: 1.3, grid, from: 'edges' },
-    })
-    .from(tiles, { opacity: 0, duration: 0.5, ease: 'none', stagger: { amount: 1.3, grid, from: 'edges' } }, 0)
-    .set(image, { opacity: 1 })
-    .add(() => tiles.forEach((tile) => tile.remove()), '+=0.1')
-    .fromTo('#portrait-glow', { opacity: 0 }, { opacity: 1, duration: 1.8 }, 2)
-    .fromTo('#portrait-sweep', { xPercent: -130 }, { xPercent: 130, duration: 2.6, ease: 'power1.inOut', repeat: -1, repeatDelay: 4 }, 3.4)
-    .add(() => next.removeAttribute('hidden'), 7.5)
-    .fromTo(next, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform' }, 7.5)
-    .add(() => { loops.push(animateGreeting(letters, effects)); }, 3.7);
+  gsap.timeline()
+    .fromTo('#portrait-glow', { opacity: 0 }, { opacity: 1, duration: 1.8 }, 0.3)
+    .fromTo('#portrait-sweep', { xPercent: -130 }, { xPercent: 130, duration: 2.6, ease: 'power1.inOut', repeat: -1, repeatDelay: 4 }, 1.2)
+    .add(() => { loops.push(animateGreeting(letters, effects)); }, 1)
+    .add(() => next.removeAttribute('hidden'), 4.2)
+    .fromTo(next, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', clearProps: 'transform' }, 4.2);
 
   await pressed;
   window.removeEventListener('pointermove', onMove);

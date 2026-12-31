@@ -1,6 +1,6 @@
 # New Year Surprise 2027
 
-A personal, interactive New Year gift in the form of a website. Stars gather into "2027", a midnight message types itself out in 3D, a full-screen video plays, a photo assembles in 3D, and then a reply form appears that sends the answers to you. Sending it unwraps a 3D bar of chocolate that can be turned around and eaten piece by piece. Below it are a letter and a gift box to open.
+A personal, interactive New Year gift in the form of a website. Stars gather into "2027", a midnight message types itself out in 3D, a full-screen video plays, fireworks over a bridge turn into a photo, and then a reply form appears that sends the answers to you. Sending it unwraps a 3D bar of chocolate that can be turned around and eaten piece by piece. Below it are a letter and a gift box to open.
 
 It is fully static: HTML, Tailwind CSS 4, vanilla JavaScript, GSAP, Three.js and Canvas, built with Vite and hosted on Netlify. Replies are saved to a Supabase table; there is no server to run.
 
@@ -129,6 +129,7 @@ src/js/
   sky.js              Stars and the "2027" constellation
   fireworks.js        Fireworks, confetti, hearts, sparkles
   audio.js            Music button and built-in music box
+  fireshow.js         Fireworks whose last sparks become the photo
   portrait.js         Full-page 3D photo and falling petals
   form.js             Validation and sending
   chocolate.js        3D chocolate bar shown after a reply (loaded only then)
