@@ -18,6 +18,14 @@ function saveReply(form) {
   });
 }
 
+// The 3D chocolate is a big download, so it is fetched only once someone starts to reply.
+let chocolateCode;
+const loadChocolate = () => {
+  chocolateCode ??= import('./chocolate.js');
+  chocolateCode.catch(() => { chocolateCode = undefined; }); // try again next time
+  return chocolateCode;
+};
+
 export function initForm({ effects, onSent }) {
   const form = $('#response-form');
   const button = $('#form-submit');
@@ -54,17 +62,31 @@ export function initForm({ effects, onSent }) {
     onSent();
     success.scrollIntoView({ block: 'center', behavior: reducedMotion() ? 'auto' : 'smooth' });
     success.focus({ preventScroll: true });
-    if (reducedMotion()) return;
-    gsap.from(success, { opacity: 0, scale: 0.92, y: 30, duration: 0.9, ease: 'power3.out' });
-    gsap.fromTo('#success-heart',
-      { strokeDashoffset: 1, fill: 'rgba(255,143,163,0)' },
-      { strokeDashoffset: 0, fill: 'rgba(255,143,163,0.9)', duration: 1.6, ease: 'power2.inOut' });
-    gsap.delayedCall(0.9, () => {
+    if (!reducedMotion()) gsap.from(success, { opacity: 0, scale: 0.92, y: 30, duration: 0.9, ease: 'power3.out' });
+    showChocolate();
+  }
+
+  /** Unwraps the chocolate bar in 3D, or shows a picture of it where that isn't possible. */
+  async function showChocolate() {
+    const more = $('#chocolate-more'); // keeps its space from the start, so the page never jumps
+    try {
+      const { createChocolate } = await loadChocolate();
+      const chocolate = await createChocolate($('#chocolate'), { effects });
+      await chocolate.open();
+      more.classList.remove('invisible');
+      $('#chocolate-bite').addEventListener('click', chocolate.bite);
+      if (!reducedMotion()) gsap.from(more, { opacity: 0, y: 16, duration: 0.7, ease: 'power3.out' });
+    } catch (error) {
+      console.warn('No 3D chocolate:', error);
+      more.hidden = true;
+      $('#chocolate-still').hidden = false;
       const { x, y } = centerOf(success);
       effects.heartBurst(x, y - 60);
       effects.confetti(x, y);
-    });
+    }
   }
+
+  for (const event of ['focusin', 'input']) form.addEventListener(event, () => { loadChocolate(); }, { once: true });
 
   form.addEventListener('input', (event) => {
     if (event.target.name in MESSAGES && event.target.getAttribute('aria-invalid') === 'true') {

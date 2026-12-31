@@ -95,7 +95,8 @@ export async function playStory({ effects }) {
     }
     at += 0.55;
   }
-  await typing;
+  // The last letter has landed by now; only its colour is still settling.
+  await new Promise((resolve) => { typing.add(resolve, at); });
 
   // The whole sky answers the last word.
   const { x, y } = centerOf(text);
@@ -103,7 +104,7 @@ export async function playStory({ effects }) {
   effects.fireworks(2.5);
   gsap.to(caret, { opacity: 0, duration: 0.3 });
   gsap.to(light, { x: text.offsetWidth / 2, y: text.offsetHeight / 2, scale: 2.4, duration: 1.4, ease: 'power2.out' });
-  await wait(3.6);
+  await wait(1); // how long the finished message stays before it flies away
 
   sway.kill();
   await gsap.timeline()

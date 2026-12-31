@@ -1,8 +1,8 @@
 # New Year Surprise 2027
 
-A personal, interactive New Year gift in the form of a website. Stars gather into "2027", a midnight message types itself out in 3D, a full-screen video plays, a photo assembles in 3D, and then a reply form appears that sends the answers to you. Below it are a letter and a gift box to open.
+A personal, interactive New Year gift in the form of a website. Stars gather into "2027", a midnight message types itself out in 3D, a full-screen video plays, a photo assembles in 3D, and then a reply form appears that sends the answers to you. Sending it unwraps a 3D bar of chocolate that can be turned around and eaten piece by piece. Below it are a letter and a gift box to open.
 
-It is fully static: HTML, Tailwind CSS 4, vanilla JavaScript, GSAP and Canvas, built with Vite and hosted on Netlify. Replies are saved to a Supabase table; there is no server to run.
+It is fully static: HTML, Tailwind CSS 4, vanilla JavaScript, GSAP, Three.js and Canvas, built with Vite and hosted on Netlify. Replies are saved to a Supabase table; there is no server to run.
 
 ## Make it yours
 
@@ -131,6 +131,7 @@ src/js/
   audio.js            Music button and built-in music box
   portrait.js         Full-page 3D photo and falling petals
   form.js             Validation and sending
+  chocolate.js        3D chocolate bar shown after a reply (loaded only then)
   supabase.js         Adds a row to a Supabase table
   visits.js           Logs which parts were visited
   navigation.js       Menu and back-to-top

@@ -112,7 +112,7 @@
 
     <!-- ═══ 3. Full-screen video ═══ -->
     <section id="film" class="fixed inset-0 z-50 bg-black" tabindex="-1" aria-label="তোমার জন্য একটা ভিডিও" hidden>
-      <video id="film-video" class="size-full object-cover object-[50%_6%]" data-portrait="/video/song-portrait.mp4" data-landscape="/video/wish-video.mp4" preload="auto" playsinline disablepictureinpicture></video>
+      <video id="film-video" class="size-full object-cover object-[50%_6%]" data-portrait="/video/wish-portrait.mp4" data-landscape="/video/wish-landscape.mp4" preload="auto" playsinline disablepictureinpicture></video>
       <button id="film-play" type="button" class="btn absolute top-1/2 left-1/2 -translate-1/2" hidden><i data-lucide="play" class="size-5"></i>ভিডিওটা চালাও</button>
       <div class="absolute inset-x-0 bottom-[max(2rem,env(safe-area-inset-bottom))] flex flex-wrap justify-center gap-3 px-4">
         <button id="film-sound" type="button" class="btn" hidden><i data-lucide="volume-2" class="size-5"></i>শব্দ চালু করো</button>
@@ -166,7 +166,7 @@
             </div> -->
 
             <fieldset aria-describedby="feeling-error">
-              <legend class="mb-3 font-medium">সারপ্রাইজটা তোমার কেমন লাগল?</legend>
+              <legend class="mb-3 font-medium">জানি না সারপ্রাইজটা তোমার কেমন লাগল কিন্তু এসব ছোটো খাটো মোমেন্ট গুলো তোমার সাথে কিছুটা শেয়ার করতে পারাটা আমার জন্য লাক্সারি।♥️ </legend>
               <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
                 <label class="chip"><input class="sr-only" type="radio" name="feeling" value="দারুণ লেগেছে" required /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">❤️</span>দারুণ লেগেছে</label>
                 <label class="chip"><input class="sr-only" type="radio" name="feeling" value="হাসি ফুটেছে" /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">😊</span>হাসি ফুটেছে</label>
@@ -197,11 +197,16 @@
             </button>
           </form>
 
-          <div id="form-success" class="glass mt-12 rounded-[2rem] px-6 py-16 text-center" tabindex="-1" hidden>
-            <svg class="mx-auto size-24 text-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
-              <path id="success-heart" pathLength="1" stroke-dasharray="1" d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8c0 3.6-2.5 7.1-9.5 12.1Z" />
-            </svg>
-            <p class="mx-auto mt-7 max-w-md font-semibold text-3xl leading-snug text-balance sm:text-4xl">তোমার মনের কথা জানানোর জন্য ধন্যবাদ ❤️</p>
+          <div id="form-success" class="glass relative mt-12 overflow-hidden rounded-[2rem] px-6 pt-2 pb-10 text-center" tabindex="-1" hidden>
+            <p class="sr-only">তোমার মনের কথা জানানোর জন্য ধন্যবাদ ❤️</p>
+            <!-- The 3D chocolate bar (src/js/chocolate.js). The picture is shown only where 3D isn't possible. -->
+            <div id="chocolate" class="relative -mx-6 grid h-[min(60svh,36rem)] place-items-center short:h-[78svh]">
+              <img id="chocolate-still" class="absolute inset-0 size-full object-contain" src="/images/chocolate.webp" alt="তোমার জন্য একটা চকলেট" loading="lazy" hidden />
+            </div>
+            <div id="chocolate-more" class="invisible">
+              <p class="mt-3 text-lg text-white/85">এবার একটু মিষ্টিমুখ হয়ে যাক!</p>
+              <button id="chocolate-bite" type="button" class="btn mt-6">এক টুকরো নাও</button>
+            </div>
           </div>
         </div>
       </section>
