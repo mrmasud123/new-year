@@ -106,12 +106,16 @@ function createTrack(src, volume) {
   return { play: () => audio.play(), pause: () => audio.pause() };
 }
 
-/** Wires up every [data-music] button. Nothing plays until one is pressed. */
+/**
+ * Wires up every [data-music] button. Nothing plays until one is pressed.
+ * `hush(true)` silences the music while the video is speaking.
+ */
 export function initMusic() {
   const buttons = $$('[data-music]');
   const { src, volume } = config.music;
   let player = null;
   let playing = false;
+  let hushed = false;
 
   function show(isPlaying) {
     playing = isPlaying;
@@ -139,7 +143,7 @@ export function initMusic() {
         return;
       }
     }
-    if (!playing) player.pause();
+    if (!playing || hushed) player.pause();
   }
 
   function toggle() {
@@ -153,8 +157,17 @@ export function initMusic() {
 
   // Don't keep singing from a pocket: pause with the tab, resume on return.
   document.addEventListener('visibilitychange', () => {
-    if (!playing || !player) return;
+    if (!playing || !player || hushed) return;
     if (document.hidden) player.pause();
     else player.play().catch(() => show(false));
   });
+
+  return {
+    hush(value) {
+      hushed = value;
+      if (!playing || !player) return;
+      if (value) player.pause();
+      else if (!document.hidden) player.play().catch(() => show(false));
+    },
+  };
 }

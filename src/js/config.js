@@ -17,7 +17,7 @@ export const config = {
   // Shown under the stars during the opening reveal.
   greeting: 'এই পুরো আকাশটা তোমার জন্য',
 
-  // What the little waving character says after the opening.
+  // What the little waving character says once the reply is sent.
   scrollHint: 'নিচে স্ক্রল করো',
 
   // Where replies are saved. In your Supabase project, open "Connect" (or
@@ -28,58 +28,21 @@ export const config = {
     publishableKey: 'sb_publishable_XLJtyj9Nzp8UXjrJNKa8rw_i2iOuJGK', // e.g. 'sb_publishable_...'
   },
 
-  countdown: {
-    // Midnight, 1 January 2027 in Bangladesh (UTC+6).
-    target: '2027-01-01T00:00:00+06:00',
-    // Shown one after another once 2027 has begun.
-    celebrationMessages: [
-      'নতুন বছর এসে গেছে, আর তুমি আছো এর শুরুতেই।',
-      'আলোগুলো মিলিয়ে যাওয়ার আগে একটা ইচ্ছে করে ফেলো।',
-      'বছরটা তোমার জন্য কোমল হোক।',
+  // Typed out in 3D right after the opening, one line at a time.
+  // Wrap words in *asterisks* to make them golden. Keep it under 30 words.
+  story: {
+    lines: [
+      'রাত বারোটা পেরিয়ে গেছে...',
+      'নতুন বছরের প্রথম মুহূর্তে',
+      'আমার প্রথম ভাবনাটা *তুমি*।',
+      'পুরো আকাশে হাজার তারা,',
+      'তবু আমার চোখ শুধু *তোমাকেই* খোঁজে।',
+      '*শুভ নতুন বছর* ❤️',
     ],
   },
 
-  // Put photos in public/images/ and point `image` at them, e.g. '/images/us.jpg'.
-  // Add or remove entries freely; the layout adapts.
-  // `alt` describes the picture for people who can't see it.
-  memories: [
-    {
-      image: '/images/memory-1.jpg',
-      alt: 'মেঘের ফাঁকে চাঁদ আর রাতের সমুদ্র',
-      title: 'শান্ত মুহূর্তগুলো',
-      caption: 'বিশেষ কিছুই ঘটেনি, তবু সব নিখুঁত ছিল।',
-    },
-    {
-      image: '/images/memory-2.jpg',
-      alt: 'রাতের আকাশে ভেসে ওঠা একটা ফানুস',
-      title: 'উজ্জ্বল মুহূর্তগুলো',
-      caption: 'যেগুলো পুরো সপ্তাহটাই আলো করে দেয়।',
-    },
-    {
-      image: '/images/memory-3.jpg',
-      alt: 'সন্ধ্যার শহর আর রাস্তায় গাড়ির আলোর রেখা',
-      title: 'রাতজাগা মুহূর্তগুলো',
-      caption: 'যখন সবার ঘুমিয়ে পড়ার কথা ছিল।',
-    },
-    {
-      image: '/images/memory-4.jpg',
-      alt: 'গাছের মাথার ওপর তারাভরা ছায়াপথ',
-      title: 'স্থির মুহূর্তগুলো',
-      caption: 'একটু দম নেওয়া, আর আকাশের দিকে তাকানো।',
-    },
-    {
-      image: '/images/memory-5.jpg',
-      alt: 'গোধূলির আলোয় জ্বলতে থাকা একটা ফুলঝুরি',
-      title: 'ছোট্ট মুহূর্তগুলো',
-      caption: 'সহজে চোখ এড়ায়, কিন্তু ভোলা যায় না।',
-    },
-    {
-      image: '/images/memory-6.jpg',
-      alt: 'কুয়াশাঢাকা পাহাড়ের ওপর সূর্য',
-      title: 'সামনের মুহূর্তগুলো',
-      caption: 'এখনো আসেনি। সবচেয়ে সুন্দর ব্যাপারটা সেখানেই।',
-    },
-  ],
+  // Written in gold over the full-page photo, one line each. The font is for English letters.
+  photoGreeting: ['Happy', 'New Year', '2027'],
 
   message: {
     paragraphs: [

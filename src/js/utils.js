@@ -34,6 +34,3 @@ export function fitCanvas(canvas, ctx) {
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   return { width, height };
 }
-
-/** 2027 → ২০২৭ */
-export const banglaDigits = (value) => String(value).replace(/\d/g, (digit) => '০১২৩৪৫৬৭৮৯'[digit]);

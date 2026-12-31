@@ -1,6 +1,6 @@
 # New Year Surprise 2027
 
-A personal, interactive New Year gift in the form of a website. Stars gather into "2027", a countdown runs to midnight in Bangladesh, and there are photo memories, a letter, a gift box to open, and a reply form that sends the answers to you.
+A personal, interactive New Year gift in the form of a website. Stars gather into "2027", a midnight message types itself out in 3D, a full-screen video plays, a photo assembles in 3D, and then a reply form appears that sends the answers to you. Below it are a letter and a gift box to open.
 
 It is fully static: HTML, Tailwind CSS 4, vanilla JavaScript, GSAP and Canvas, built with Vite and hosted on Netlify. Replies are saved to a Supabase table; there is no server to run.
 
@@ -10,26 +10,23 @@ Everything personal is in **`src/js/config.js`**.
 
 | Setting | What it changes |
 | --- | --- |
-| `recipientName` | Their name, in the opening, the letter and the celebration. Leave empty to skip it. |
+| `recipientName` | Their name, in the opening and the letter. Leave empty to skip it. |
 | `senderName` | Your name, signed under the letter. Leave empty to skip it. |
 | `scrollHint` | What the little waving character says. |
 | `greeting` | The line shown under the stars during the opening. |
-| `memories` | Photos, titles and captions. Add or remove as many as you like. |
+| `photoGreeting` | The gold words over the full-page photo. |
 | `message` | The letter. Wrap words in `*asterisks*` to make them glow. |
 | `gift` | The hidden message inside the box. |
 | `music` | Your own track, or the built-in music box. |
-| `countdown.celebrationMessages` | Lines shown after midnight. |
+| `story.lines` | The message typed out in 3D after the opening. |
 | `supabase` | Where replies are saved. See below. |
 | `footer` | The last line on the page. |
 
-### Photos
+### Photo
 
-1. Put your pictures in `public/images/`.
-2. Set `image: '/images/your-photo.jpg'` in the config, and update `alt`, `title` and `caption`.
+The full-page photo after the video is `public/images/portrait.jpg`. Replace that file to change it, and update its `alt` in `index.html`. If the face sits elsewhere in the new picture, adjust `object-position` on `#portrait-image` in `src/input.css`.
 
-Resize photos to about 1600px on the long side and save them as JPG or WebP (ideally under 300 KB each) so they load quickly on mobile data. Cards crop to fit; tapping one shows the whole picture.
-
-The photos included now are free to use without credit (CC0), from [rawpixel](https://www.rawpixel.com) and [StockSnap](https://stocksnap.io). Replace them with your own whenever you like.
+The falling petals and hearts are 3D models rendered in Blender; `blender/petals.py` makes the frames that are packed into `public/effects/petals.webp`.
 
 ### Language
 
@@ -38,6 +35,10 @@ The whole site is in Bangla, set in Noto Sans Bengali. Personal text is in `src/
 ### Music
 
 With `music.src` empty, the site plays a soft music box generated in the browser. To use a song, put it in `public/audio/` and set `src: '/audio/our-song.mp3'`. Music never starts by itself; the visitor has to press the button.
+
+### Video
+
+The video is in `public/video/`, in two cuts: upright (9:16) for phones and wide (16:9) for laptops. To use another one, put it there and change `data-portrait` and `data-landscape` on `#film-video` in `index.html`. Both can point to the same file.
 
 ### Link preview
 
@@ -57,6 +58,27 @@ The URL and publishable key are meant to be public. The table only lets visitors
 
 If sending fails, the visitor sees an error and keeps what they wrote. The reason is in the browser console: status 401 means a wrong key, and 404 means the SQL hasn't been run. Supabase pauses free projects that sit unused, so open your dashboard shortly before you share the link.
 
+## See which parts were visited
+
+1. In Supabase, open **SQL Editor > New query**, paste everything from `supabase/visits.sql`, and press **Run**.
+2. After a visit, open **Table Editor > visit_summary**. Each row is one visit, with true or false for every part. `visit_logs` holds the same entries with the exact time of each.
+
+| Column | True when they |
+| --- | --- |
+| `site_opened` | opened the link |
+| `surprise_opened` | pressed the first button |
+| `message_seen` | saw the typed message to its end |
+| `video_started` | started the video |
+| `video_finished` | watched the video to its end |
+| `photo_seen` | saw the full-page photo |
+| `form_seen` | reached the reply form |
+| `reply_sent` | sent a reply |
+| `letter_read` | stopped at the end of the letter |
+| `gift_seen` | reached the gift box |
+| `gift_opened` | opened the gift box |
+
+Opening the link again starts a new row, and so do your own visits, including those from `npm run dev`. Delete your test rows from `visit_logs` before sharing the link. Only a random id, the part and the time are stored. If logging fails, the visitor notices nothing.
+
 ## Run it locally
 
 Needs Node.js 22.12 or newer.
@@ -75,15 +97,6 @@ npm run dev:phone
 ```
 
 Open the `Network` address it prints on a phone connected to the same Wi-Fi. Anyone on that Wi-Fi can open it while the command is running.
-
-### See the celebration early
-
-Add one of these to the address, locally or on the live site:
-
-- `?preview=midnight` starts 20 seconds before the new year
-- `?preview=newyear` acts as if 2027 has already begun
-
-Share the plain address, without these.
 
 ## Deploy to Netlify
 
@@ -111,21 +124,24 @@ src/js/
   config.js           Everything personal
   main.js             Starts everything
   content.js          Puts the config on the page
-  countdown.js        Countdown and midnight
+  story.js            3D typewriter message, video, form entrance
   animations.js       Opening, scroll effects, gift box, cursor
   sky.js              Stars and the "2027" constellation
   fireworks.js        Fireworks, confetti, hearts, sparkles
   audio.js            Music button and built-in music box
-  gallery.js          Full-screen photo viewer
+  portrait.js         Full-page 3D photo and falling petals
   form.js             Validation and sending
+  supabase.js         Adds a row to a Supabase table
+  visits.js           Logs which parts were visited
   navigation.js       Menu and back-to-top
   utils.js            Small shared helpers
 supabase/setup.sql    Creates the replies table
-public/               Images, audio and favicon, copied as they are
+supabase/visits.sql   Creates the visit log and its summary
+public/               Images, audio, video and favicon, copied as they are
 ```
 
 ## Good to know
 
-- The countdown targets midnight in Dhaka (UTC+6), wherever the visitor is.
+- Nothing checks the clock, so share the link after midnight.
 - Visitors who ask their device for reduced motion get a calm version with everything still readable.
 - The page is public to anyone who has the link.

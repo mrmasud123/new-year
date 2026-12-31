@@ -140,21 +140,71 @@ html:not(.js) :is(#loader, #gate, [data-needs-js]) { display: none; }
     linear-gradient(to bottom, #111327 10%, #2a1d44 62%, #4a2850 100%);
 }
 
-/* ── Countdown digits ── */
-.digit {
+/* ── Midnight message: 3D letters under stage lights ── */
+#story { perspective: 900px; }
+#story-scene {
   position: relative;
-  display: inline-block;
-  vertical-align: top; /* otherwise the tall Bangla line box leaves a gap below */
-  width: 0.68em;
-  height: 1.15em;
-  overflow: hidden;
-  mask-image: linear-gradient(transparent, #000 16% 84%, transparent);
+  max-width: 60rem;
+  transform-style: preserve-3d;
 }
-.digit > span {
+#story-text {
+  position: relative;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 1.1rem + 3.2vw, 3.7rem);
+  line-height: 1.65;
+  color: #f3e6ff;
+  transform-style: preserve-3d;
+  @variant short { font-size: 1.45rem; line-height: 1.55; }
+}
+.story-line { display: block; transform-style: preserve-3d; }
+.story-word { display: inline-block; white-space: nowrap; transform-style: preserve-3d; }
+.glyph {
+  display: inline-block;
+  /* Stacked edges give each letter thickness; the last two are its glow and its shadow. */
+  text-shadow:
+    0 1px 0 #b98ae0, 0 2px 0 #9a6cc6, 0 3px 0 #7b50a6, 0 4px 0 #5c3885,
+    0 0 26px rgb(217 167 255 / 0.55), 0 14px 18px rgb(0 0 0 / 0.55);
+}
+.is-accent .glyph {
+  color: var(--color-champagne);
+  text-shadow:
+    0 1px 0 #e8a98a, 0 2px 0 #d0807c, 0 3px 0 #ad5f70, 0 4px 0 #824562,
+    0 0 30px rgb(255 190 140 / 0.75), 0 14px 18px rgb(0 0 0 / 0.55);
+}
+#story-caret, #story-light { position: absolute; top: 0; left: 0; opacity: 0; pointer-events: none; }
+#story-caret {
+  width: 3px;
+  height: clamp(1.9rem, 1.2rem + 3vw, 3.6rem);
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 14px 3px var(--color-champagne), 0 0 46px 12px rgb(255 143 163 / 0.7);
+}
+#story-light {
+  width: 26rem;
+  height: 26rem;
+  background: radial-gradient(closest-side, rgb(255 223 166 / 0.34), rgb(255 143 163 / 0.16) 45%, transparent);
+}
+/* Three spotlights sweeping down from above the stage. */
+#story-beams i {
+  --light: 217 167 255;
   position: absolute;
-  inset: 0;
-  text-align: center;
-  line-height: 1.15em;
+  top: -14%;
+  left: 50%;
+  width: 90vmax;
+  height: 130%;
+  margin-left: -45vmax;
+  transform-origin: 50% 0;
+  /* A cone from the top centre, soft at both edges and fading as it falls. */
+  background: conic-gradient(from 180deg at 50% 0, rgb(var(--light) / 0.5), transparent 15deg 345deg, rgb(var(--light) / 0.5));
+  mask-image: linear-gradient(to bottom, #000, rgb(0 0 0 / 0.45) 45%, transparent 88%);
+  mix-blend-mode: screen;
+  animation: beam 7s ease-in-out infinite alternate;
+}
+#story-beams i:nth-child(2) { --light: 255 143 163; left: 12%; animation-duration: 9s; animation-delay: -4s; }
+#story-beams i:nth-child(3) { --light: 255 223 166; left: 88%; animation-duration: 11s; animation-delay: -8s; }
+@keyframes beam {
+  from { transform: rotate(-32deg); }
+  to { transform: rotate(32deg); }
 }
 
 /* ── The waving character ── */
@@ -261,11 +311,64 @@ html:not(.js) :is(#loader, #gate, [data-needs-js]) { display: none; }
   &:has(:focus-visible) { outline: 2px solid var(--color-champagne); outline-offset: 3px; }
 }
 
-/* ── Photo viewer ── */
-#viewer { transition: opacity 0.35s, display 0.35s allow-discrete, overlay 0.35s allow-discrete; opacity: 0; }
-#viewer[open] { opacity: 1; }
-@starting-style { #viewer[open] { opacity: 0; } }
-#viewer::backdrop { background: rgb(8 9 20 / 0.94); }
+/* ── Full-page 3D photo ── */
+#portrait { perspective: 1100px; }
+#portrait-tilt, #portrait-photo { position: absolute; transform-style: preserve-3d; }
+#portrait-tilt { inset: 0; }
+#portrait-photo { inset: -9%; } /* spare edge, so tilting never shows a border */
+#portrait-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 48% 20%; /* keeps the face in view on wide screens */
+}
+.portrait-tile { position: absolute; backface-visibility: visible; will-change: transform; }
+#portrait-glow, #portrait-sweep { position: absolute; pointer-events: none; mix-blend-mode: screen; }
+#portrait-glow {
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(60% 45% at 92% 12%, rgb(255 70 30 / 0.34), transparent 70%),
+    radial-gradient(55% 45% at 4% 88%, rgb(255 60 90 / 0.28), transparent 70%);
+}
+/* Upright screens: under the face. Wide screens: in the dark space beside it. */
+#portrait-greeting {
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(max(2rem, env(safe-area-inset-bottom)) + 5rem);
+  padding-inline: 1rem;
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: min(21vw, 11svh);
+  line-height: 1;
+  color: #ffd98a;
+  pointer-events: none;
+  perspective: 900px;
+  @media (orientation: landscape) {
+    inset-inline: 3vw auto;
+    bottom: auto;
+    top: 50%;
+    padding: 0;
+    translate: 0 -50%;
+    font-size: min(7.4vw, 19svh);
+    text-align: left;
+  }
+}
+.greeting-line, .greeting-word { transform-style: preserve-3d; }
+.greeting-line { display: block; }
+.greeting-word { display: inline-block; white-space: nowrap; }
+.greeting-letter {
+  display: inline-block;
+  opacity: 0;
+  text-shadow:
+    0 1px 0 #d9a04e, 0 2px 0 #b57a35, 0 3px 0 #86531f,
+    0 0 22px rgb(255 170 70 / 0.6), 0 6px 16px rgb(0 0 0 / 0.9);
+}
+#portrait-sweep {
+  inset: -20% 0;
+  transform: translateX(-130%);
+  background: linear-gradient(105deg, transparent 38%, rgb(255 190 140 / 0.16) 50%, transparent 62%);
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

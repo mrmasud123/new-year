@@ -1,42 +1,21 @@
 import gsap from 'gsap';
-import { config } from './config.js';
+import { insertRow } from './supabase.js';
 import { $, centerOf, reducedMotion } from './utils.js';
 
-const TIMEOUT = 20000;
 const MESSAGES = {
   feeling: 'যেটা সবচেয়ে কাছাকাছি মনে হয়, সেটা বেছে নাও।',
   message: 'কিছু একটা লেখো, এক শব্দ হলেও চলবে।',
 };
 
-/**
- * Saves the reply as a new row in Supabase (see supabase/setup.sql).
- * Resolves only when Supabase confirms the row was created.
- */
-async function saveReply(form) {
-  const { url, publishableKey } = config.supabase;
-  if (!url || !publishableKey) {
-    throw new Error('Supabase is not connected yet. Add the URL and key in src/js/config.js.');
-  }
-  const text = (name) => form.elements[name].value.trim();
-  const response = await fetch(`${new URL(url).origin}/rest/v1/new_year_responses`, {
-    method: 'POST',
-    headers: {
-      apikey: publishableKey,
-      'Content-Type': 'application/json',
-      // Don't send the row back: visitors aren't allowed to read replies.
-      Prefer: 'return=minimal',
-    },
-    body: JSON.stringify({
-      name: text('name') || null,
-      feeling: text('feeling'),
-      message: text('message'),
-      wish: text('wish') || null,
-    }),
-    signal: AbortSignal.timeout(TIMEOUT),
+/** Saves the reply as a new row in Supabase (see supabase/setup.sql). */
+function saveReply(form) {
+  const text = (name) => form.elements[name]?.value.trim() ?? ''; // A field may be left out of the page.
+  return insertRow('new_year_responses', {
+    name: text('name') || null,
+    feeling: text('feeling'),
+    message: text('message'),
+    wish: text('wish') || null,
   });
-  if (response.status !== 201) {
-    throw new Error(`Supabase answered with status ${response.status}: ${await response.text()}`);
-  }
 }
 
 export function initForm({ effects, onSent }) {

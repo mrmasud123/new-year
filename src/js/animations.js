@@ -6,7 +6,14 @@ gsap.registerPlugin(ScrollTrigger);
 // Mobile address bars resize the window constantly; don't recalculate for that.
 ScrollTrigger.config({ ignoreMobileResize: true });
 
-const unwrap = () => document.documentElement.classList.remove('is-wrapped');
+/** Makes the page itself visible and scrollable, once the opening is over. */
+export function unwrap() {
+  document.documentElement.classList.remove('is-wrapped');
+  window.scrollTo(0, 0);
+  $('#reply').focus({ preventScroll: true });
+  if (reducedMotion()) return;
+  gsap.from('#site-header', { yPercent: -120, duration: 1.2, ease: 'power3.out', delay: 1.2, clearProps: 'transform' });
+}
 
 export function hideLoader() {
   const loader = $('#loader');
@@ -16,8 +23,8 @@ export function hideLoader() {
   gsap.from('#gate-hills', { yPercent: 60, duration: 2, ease: 'power3.out' });
 }
 
-/** The opening: stars gather into "2027", then scatter into the main page. */
-export function initGate({ sky, effects, onOpen }) {
+/** The opening: stars gather into "2027", then scatter into the midnight message. */
+export function initGate({ sky, effects, onTap, onOpen }) {
   const gate = $('#gate');
   const button = $('#open-gift');
 
@@ -28,19 +35,13 @@ export function initGate({ sky, effects, onOpen }) {
     sky.clearWord();
   }
 
-  function enter() {
-    unwrap();
-    window.scrollTo(0, 0);
-    onOpen();
-    $('#countdown').focus({ preventScroll: true });
-  }
-
   button.addEventListener('click', () => {
     gate.inert = true;
+    onTap();
 
     if (reducedMotion()) {
-      enter();
       finish();
+      onOpen();
       return;
     }
 
@@ -66,10 +67,7 @@ export function initGate({ sky, effects, onOpen }) {
       .to('#reveal-copy', { opacity: 0, y: -20, duration: 0.6, ease: 'power2.in' }, 5.4)
       .to(sky.state, { burst: 1, duration: 1.5, ease: 'power2.out' }, 5.8)
       .to('#flash', { opacity: 0.75, duration: 0.35, ease: 'power2.in' }, 5.6)
-      .add(() => {
-        enter();
-        gsap.from('#site-header', { yPercent: -120, duration: 1.2, ease: 'power3.out', delay: 0.4, clearProps: 'transform' });
-      }, 5.95)
+      .add(onOpen, 5.95)
       .to('#flash', { opacity: 0, duration: 1.3, ease: 'power2.out' }, 5.95);
 
     // Anyone in a hurry can tap to speed through.
@@ -105,19 +103,6 @@ export function initScrollAnimations({ sky }) {
     start: 'top 88%',
     once: true,
     onEnter: (items) => gsap.to(items, { opacity: 1, y: 0, duration: 1.2, ease: 'power3.out', stagger: 0.14, clearProps: 'transform' }),
-  });
-
-  $$('.memory').forEach((card) => {
-    const frame = $('.memory-frame', card);
-    gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 84%', once: true } })
-      .fromTo(frame, { clipPath: 'inset(100% 0% 0% 0% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', duration: 1.5, ease: 'power4.inOut', clearProps: 'clipPath' })
-      .from($('img', card), { scale: 1.3, duration: 1.8, ease: 'power3.out', clearProps: 'transform' }, 0.2)
-      .from($$('figcaption > *', card), { opacity: 0, y: 20, duration: 0.9, ease: 'power3.out', stagger: 0.12 }, 0.9);
-    gsap.fromTo($('.memory-drift', card), { yPercent: -5 }, {
-      yPercent: 5,
-      ease: 'none',
-      scrollTrigger: { trigger: frame, start: 'top bottom', end: 'bottom top', scrub: true },
-    });
   });
 
   // The letter lights up word by word, at the reader's own pace.

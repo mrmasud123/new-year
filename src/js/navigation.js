@@ -25,7 +25,8 @@ function initScrollChrome({ menu, topButton }) {
     }
     const compact = isCompact();
     const pastTop = y > window.innerHeight * 0.7;
-    const atForm = !form.hidden && form.getBoundingClientRect().top < window.innerHeight;
+    const box = form.getBoundingClientRect();
+    const atForm = !form.hidden && box.top < window.innerHeight && box.bottom > 0;
     header.dataset.hidden = String(compact && goingDown && y > 80 && menu.hidden);
     topButton.dataset.show = String(pastTop && !(compact && (goingDown || atForm)));
   }
@@ -34,11 +35,11 @@ function initScrollChrome({ menu, topButton }) {
   window.addEventListener('resize', update);
 }
 
-/** The waving character: greets at the top of the page, leaves once they scroll. */
+/** The waving character: appears after the reply is sent, leaves once they scroll. */
 export function initScrollHint() {
   const hint = $('#scroll-hint');
   const update = () => { hint.dataset.show = String(window.scrollY < 60); };
-  hint.addEventListener('click', () => goTo($('#moments')));
+  hint.addEventListener('click', () => goTo($('#message')));
   setTimeout(() => {
     update();
     window.addEventListener('scroll', update, { passive: true });
@@ -72,7 +73,7 @@ export function initNavigation() {
     }
   });
 
-  topButton.addEventListener('click', () => goTo($('#countdown')));
+  topButton.addEventListener('click', () => goTo($('#reply')));
   initScrollChrome({ menu, topButton });
 
   // Whichever section crosses the middle of the screen is the current one.

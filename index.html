@@ -24,7 +24,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Bengali:wght@400..700&display=swap"
     />
     <link rel="stylesheet" href="/src/input.css" />
     <script>
@@ -83,6 +83,43 @@
       </div>
     </section>
 
+    <!-- ═══ 2. Midnight message: typed in 3D, then removed ═══ -->
+    <section id="story" class="fixed inset-0 z-50 grid place-items-center overflow-hidden px-6 text-center" tabindex="-1" aria-labelledby="story-plain" hidden>
+      <div id="story-beams" class="absolute inset-0" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p id="story-plain" class="sr-only"></p>
+      <div id="story-scene" aria-hidden="true">
+        <span id="story-light"></span>
+        <div id="story-text"></div>
+        <span id="story-caret"></span>
+      </div>
+    </section>
+
+    <!-- ═══ 4. Full-page 3D photo (sits behind the video until it ends) ═══ -->
+    <section id="portrait" class="fixed inset-0 z-50 overflow-hidden bg-black" tabindex="-1" aria-label="তোমার ছবি" hidden>
+      <div id="portrait-tilt">
+        <div id="portrait-photo">
+          <img id="portrait-image" src="/images/portrait.jpg" alt="লাল আলোয় ওড়না মাথায় হাসিমুখের একটা ছবি" />
+        </div>
+      </div>
+      <div id="portrait-glow" aria-hidden="true"></div>
+      <div id="portrait-sweep" aria-hidden="true"></div>
+      <canvas id="portrait-petals" class="pointer-events-none absolute inset-0 size-full" aria-hidden="true"></canvas>
+      <p id="portrait-greeting"></p>
+      <div class="absolute inset-x-0 bottom-[max(2rem,env(safe-area-inset-bottom))] flex justify-center px-4 short:bottom-4">
+        <button id="portrait-next" type="button" class="btn" hidden>এগিয়ে যাও<i data-lucide="arrow-right" class="size-5"></i></button>
+      </div>
+    </section>
+
+    <!-- ═══ 3. Full-screen video ═══ -->
+    <section id="film" class="fixed inset-0 z-50 bg-black" tabindex="-1" aria-label="তোমার জন্য একটা ভিডিও" hidden>
+      <video id="film-video" class="size-full object-cover object-[50%_6%]" data-portrait="/video/song-portrait.mp4" data-landscape="/video/wish-video.mp4" preload="auto" playsinline disablepictureinpicture></video>
+      <button id="film-play" type="button" class="btn absolute top-1/2 left-1/2 -translate-1/2" hidden><i data-lucide="play" class="size-5"></i>ভিডিওটা চালাও</button>
+      <div class="absolute inset-x-0 bottom-[max(2rem,env(safe-area-inset-bottom))] flex flex-wrap justify-center gap-3 px-4">
+        <button id="film-sound" type="button" class="btn" hidden><i data-lucide="volume-2" class="size-5"></i>শব্দ চালু করো</button>
+        <button id="film-skip" type="button" class="min-h-11 rounded-full bg-night/70 px-6 text-white" hidden>এগিয়ে যাও</button>
+      </div>
+    </section>
+
     <!-- Words shown beneath the stars during the reveal -->
     <div id="reveal-copy" class="pointer-events-none invisible fixed inset-x-6 top-[60svh] z-50 short:top-[66svh] text-center" aria-hidden="true">
       <p id="reveal-name" class="font-semibold text-4xl text-champagne sm:text-5xl"></p>
@@ -93,7 +130,7 @@
     <!-- ═══ Header ═══ -->
     <header id="site-header" class="fixed inset-x-0 top-0 z-40 pt-[max(0.75rem,env(safe-area-inset-top))]" data-needs-js>
       <div class="glass mx-auto flex max-w-4xl items-center justify-between rounded-full py-1.5 pr-2 pl-5">
-        <a href="#countdown" class="flex min-h-11 min-w-11 items-center font-semibold text-lg text-champagne">2027</a>
+        <a href="#reply" class="flex min-h-11 min-w-11 items-center font-semibold text-lg text-champagne">2027</a>
         <nav class="hidden md:block" aria-label="মূল মেনু">
           <ul class="flex gap-1 text-sm" data-nav-list></ul>
         </nav>
@@ -114,28 +151,62 @@
     <main id="content">
       <noscript><p class="p-6 pt-10 text-center text-champagne">সারপ্রাইজটা দেখতে জাভাস্ক্রিপ্ট চালু থাকা দরকার। চালু করে পেজটা আবার লোড করো।</p></noscript>
 
-      <!-- ═══ 2. Countdown ═══ -->
-      <section id="countdown" class="relative grid min-h-svh place-items-center px-4 pt-24 pb-36 text-center squat:pt-20 squat:pb-28 sm:pt-28 sm:pb-40 short:pt-20 short:pb-20" tabindex="-1" aria-labelledby="countdown-title">
-        <div id="countdown-running" class="w-full max-w-4xl">
-          <h2 id="countdown-title" class="heading glow-text" data-reveal>নতুন বছর প্রায় এসে গেছে</h2>
-          <p class="mt-4 text-balance text-mist sm:text-lg short:mt-1 short:text-base" data-reveal>১ জানুয়ারি 2027, রাত ১২টা পর্যন্ত <span class="max-sm:block">(বাংলাদেশ সময়)</span></p>
-          <div id="timer" class="glass mt-9 squat:mt-5 grid grid-cols-2 rounded-[2rem] px-4 sm:mt-12 sm:grid-cols-4 sm:rounded-[2.5rem] sm:px-6 sm:py-12 short:mt-4 short:py-4" role="timer" data-reveal></div>
-        </div>
-        <div id="countdown-done" class="w-full max-w-4xl" hidden>
-          <p class="font-medium text-2xl text-champagne sm:text-4xl" data-done data-for-name></p>
-          <h2 id="done-title" class="glow-text mt-3 font-semibold text-[clamp(2.9rem,1.4rem+6.6vw,6.5rem)] leading-tight short:mt-1 short:text-6xl" data-done>শুভ নতুন বছর <span class="bg-linear-to-r from-lilac via-rose to-champagne bg-clip-text text-transparent [text-shadow:none]">2027!</span></h2>
-          <p id="celebration-message" class="mx-auto mt-7 min-h-[3.5em] max-w-xl text-balance short:mt-3 text-lg text-mist sm:min-h-[2em] sm:text-xl" data-done></p>
-          <button id="more-fireworks" type="button" class="btn mt-6" data-done><i data-lucide="sparkles" class="size-5"></i>আকাশটা রাঙিয়ে দাও</button>
+      <!-- ═══ 5. Response (saved to Supabase) ═══ -->
+      <section id="reply" class="grid min-h-svh place-items-center px-4 pt-24 pb-20 sm:pt-28 sm:pb-28 short:py-16" tabindex="-1" aria-labelledby="reply-title">
+        <div class="w-full max-w-2xl">
+          <div id="reply-intro" class="text-center">
+            <h2 id="reply-title" class="heading glow-text">এবার তোমার পালা...</h2>
+            <p class="mt-4 text-lg text-balance text-white/85">একটা কথা জানতে খুব ইচ্ছে করছে...</p>
+          </div>
+
+          <form id="response-form" name="new-year-response" method="POST" class="glass mt-12 space-y-8 max-md:bg-dusk/50 max-md:backdrop-blur-none short:bg-dusk/50 short:backdrop-blur-none rounded-[2rem] p-5 text-left sm:p-10">
+            <!-- <div>
+              <label for="f-name" class="mb-2.5 block font-medium">তোমার নাম <span class="font-normal text-mist">(না লিখলেও চলবে)</span></label>
+              <input id="f-name" class="field" type="text" name="name" autocomplete="given-name" maxlength="80" />
+            </div> -->
+
+            <fieldset aria-describedby="feeling-error">
+              <legend class="mb-3 font-medium">সারপ্রাইজটা তোমার কেমন লাগল?</legend>
+              <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="দারুণ লেগেছে" required /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">❤️</span>দারুণ লেগেছে</label>
+                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="হাসি ফুটেছে" /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">😊</span>হাসি ফুটেছে</label>
+                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="আবেগে ভেসেছি" /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">🥹</span>আবেগে ভেসেছি</label>
+                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="ভাষা নেই" /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">🤍</span>ভাষা নেই</label>
+              </div>
+              <p id="feeling-error" class="mt-2.5 text-sm text-rose" data-error="feeling" hidden></p>
+            </fieldset>
+
+            <div>
+              <label for="f-message" class="mb-2.5 block font-medium">আমার জন্য তোমার কিছু কথা</label>
+              <textarea id="f-message" class="field min-h-36 resize-y" name="message" rows="5" maxlength="3000" required aria-describedby="message-error"></textarea>
+              <p id="message-error" class="mt-2 text-sm text-rose" data-error="message" hidden></p>
+            </div>
+
+            <div>
+              <label for="f-wish" class="mb-2.5 block font-medium">2027 সালে তোমার একটা চাওয়া কী? 
+                <!-- <span class="font-normal text-mist">(না লিখলেও চলবে)</span> -->
+              </label>
+              <input id="f-wish" class="field" type="text" name="wish" maxlength="300" />
+            </div>
+
+            <p id="form-error" class="rounded-2xl border border-rose/50 bg-rose/12 px-5 py-4" role="alert" hidden></p>
+
+            <button id="form-submit" type="submit" class="btn w-full text-lg disabled:cursor-wait disabled:opacity-75">
+              <span data-idle class="inline-flex items-center gap-2.5"><i data-lucide="send" class="size-5"></i>আমাকে পাঠাও</span>
+              <span data-busy class="inline-flex items-center gap-2.5" hidden><i data-lucide="loader-circle" class="size-5 animate-spin"></i>পাঠানো হচ্ছে...</span>
+            </button>
+          </form>
+
+          <div id="form-success" class="glass mt-12 rounded-[2rem] px-6 py-16 text-center" tabindex="-1" hidden>
+            <svg class="mx-auto size-24 text-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+              <path id="success-heart" pathLength="1" stroke-dasharray="1" d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8c0 3.6-2.5 7.1-9.5 12.1Z" />
+            </svg>
+            <p class="mx-auto mt-7 max-w-md font-semibold text-3xl leading-snug text-balance sm:text-4xl">তোমার মনের কথা জানানোর জন্য ধন্যবাদ ❤️</p>
+          </div>
         </div>
       </section>
 
-      <!-- ═══ 3. Memories ═══ -->
-      <section id="moments" class="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-36 short:py-16" tabindex="-1" aria-labelledby="moments-title">
-        <h2 id="moments-title" class="heading max-w-2xl" data-reveal>কিছু মুহূর্ত চিরকাল আগলে রাখার মতো...</h2>
-        <div id="memory-grid" class="mt-14 grid gap-y-16 sm:mt-20 md:grid-cols-12 md:gap-x-8 md:gap-y-24"></div>
-      </section>
-
-      <!-- ═══ 4. Letter ═══ -->
+      <!-- ═══ 6. Letter ═══ -->
       <section id="message" class="relative overflow-hidden px-5 py-20 sm:px-8 sm:py-44 short:py-16" tabindex="-1" aria-labelledby="message-title" data-watch>
         <div id="drifting-hearts" class="pointer-events-none absolute inset-0 text-rose" aria-hidden="true"></div>
         <div class="relative mx-auto max-w-3xl">
@@ -145,7 +216,7 @@
         </div>
       </section>
 
-      <!-- ═══ 5. Gift ═══ -->
+      <!-- ═══ 7. Gift ═══ -->
       <section id="surprise" class="px-5 py-20 text-center sm:py-36 short:py-5" tabindex="-1" aria-labelledby="surprise-title">
         <h2 id="surprise-title" class="heading glow-text" data-reveal>আরও একটা জিনিস আছে...</h2>
         <div class="mx-auto mt-8 grid min-h-[25rem] short:mt-0 short:min-h-0 max-w-xl place-items-center *:col-start-1 *:row-start-1">
@@ -180,59 +251,6 @@
             <i data-lucide="heart" class="mx-auto size-9 fill-rose text-rose"></i>
             <h3 id="gift-title" class="mt-6 short:mt-3 font-semibold text-[clamp(1.7rem,1.4rem+1.6vw,2.5rem)] leading-snug text-balance text-champagne"></h3>
             <p id="gift-message" class="mx-auto mt-5 max-w-md text-lg text-balance sm:text-xl"></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- ═══ 6. Response (saved to Supabase) ═══ -->
-      <section id="reply" class="px-4 py-20 sm:py-36 short:py-16" tabindex="-1" aria-labelledby="reply-title">
-        <div class="mx-auto max-w-2xl">
-          <div id="reply-intro" class="text-center">
-            <h2 id="reply-title" class="heading glow-text" data-reveal>যাওয়ার আগে...</h2>
-            <p class="mt-4 text-lg text-balance text-white/85" data-reveal>একটা কথা জানতে খুব ইচ্ছে করছে...</p>
-          </div>
-
-          <form id="response-form" name="new-year-response" method="POST" class="glass mt-12 space-y-8 max-md:bg-dusk/50 max-md:backdrop-blur-none short:bg-dusk/50 short:backdrop-blur-none rounded-[2rem] p-5 text-left sm:p-10" data-reveal>
-            <!-- <div>
-              <label for="f-name" class="mb-2.5 block font-medium">তোমার নাম <span class="font-normal text-mist">(না লিখলেও চলবে)</span></label>
-              <input id="f-name" class="field" type="text" name="name" autocomplete="given-name" maxlength="80" />
-            </div> -->
-
-            <fieldset aria-describedby="feeling-error">
-              <legend class="mb-3 font-medium">সারপ্রাইজটা তোমার কেমন লাগল?</legend>
-              <div class="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
-                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="দারুণ লেগেছে" required /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">❤️</span>দারুণ লেগেছে</label>
-                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="হাসি ফুটেছে" /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">😊</span>হাসি ফুটেছে</label>
-                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="আবেগে ভেসেছি" /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">🥹</span>আবেগে ভেসেছি</label>
-                <label class="chip"><input class="sr-only" type="radio" name="feeling" value="ভাষা নেই" /><span class="text-2xl leading-none sm:text-base" aria-hidden="true">🤍</span>ভাষা নেই</label>
-              </div>
-              <p id="feeling-error" class="mt-2.5 text-sm text-rose" data-error="feeling" hidden></p>
-            </fieldset>
-
-            <div>
-              <label for="f-message" class="mb-2.5 block font-medium">আমার জন্য তোমার কিছু কথা</label>
-              <textarea id="f-message" class="field min-h-36 resize-y" name="message" rows="5" maxlength="3000" required aria-describedby="message-error"></textarea>
-              <p id="message-error" class="mt-2 text-sm text-rose" data-error="message" hidden></p>
-            </div>
-
-            <div>
-              <label for="f-wish" class="mb-2.5 block font-medium">2027 সালে তোমার একটা চাওয়া কী? <span class="font-normal text-mist">(না লিখলেও চলবে)</span></label>
-              <input id="f-wish" class="field" type="text" name="wish" maxlength="300" />
-            </div>
-
-            <p id="form-error" class="rounded-2xl border border-rose/50 bg-rose/12 px-5 py-4" role="alert" hidden></p>
-
-            <button id="form-submit" type="submit" class="btn w-full text-lg disabled:cursor-wait disabled:opacity-75">
-              <span data-idle class="inline-flex items-center gap-2.5"><i data-lucide="send" class="size-5"></i>আমাকে পাঠাও</span>
-              <span data-busy class="inline-flex items-center gap-2.5" hidden><i data-lucide="loader-circle" class="size-5 animate-spin"></i>পাঠানো হচ্ছে...</span>
-            </button>
-          </form>
-
-          <div id="form-success" class="glass mt-12 rounded-[2rem] px-6 py-16 text-center" tabindex="-1" hidden>
-            <svg class="mx-auto size-24 text-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
-              <path id="success-heart" pathLength="1" stroke-dasharray="1" d="M12 20.5C5 15.5 2.5 12 2.5 8.4A4.9 4.9 0 0 1 12 6.6a4.9 4.9 0 0 1 9.5 1.8c0 3.6-2.5 7.1-9.5 12.1Z" />
-            </svg>
-            <p class="mx-auto mt-7 max-w-md font-semibold text-3xl leading-snug text-balance sm:text-4xl">তোমার মনের কথা জানানোর জন্য ধন্যবাদ ❤️</p>
           </div>
         </div>
       </section>
@@ -280,22 +298,5 @@
       <i data-lucide="arrow-up" class="size-5"></i>
     </button>
 
-    <!-- ═══ Photo viewer ═══ -->
-    <dialog id="viewer" class="m-0 h-dvh max-h-none w-full max-w-none bg-transparent text-white" aria-label="ছবি">
-      <div class="flex h-full flex-col items-center justify-center gap-6 p-4 sm:p-10">
-        <figure class="flex min-h-0 w-full flex-col items-center gap-5 text-center">
-          <img id="viewer-image" class="max-h-[68dvh] max-w-full min-h-0 rounded-2xl object-contain" alt="" />
-          <figcaption>
-            <p id="viewer-title" class="font-semibold text-2xl sm:text-3xl"></p>
-            <p id="viewer-caption" class="mt-1 text-mist"></p>
-          </figcaption>
-        </figure>
-        <div class="flex items-center gap-3">
-          <button type="button" class="icon-btn border border-white/20" data-viewer="prev" aria-label="আগের ছবি"><i data-lucide="chevron-left" class="size-5"></i></button>
-          <button type="button" class="icon-btn border border-white/20" data-viewer="close" aria-label="বন্ধ করো"><i data-lucide="x" class="size-5"></i></button>
-          <button type="button" class="icon-btn border border-white/20" data-viewer="next" aria-label="পরের ছবি"><i data-lucide="chevron-right" class="size-5"></i></button>
-        </div>
-      </div>
-    </dialog>
   </body>
 </html>

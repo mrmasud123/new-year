@@ -2,19 +2,9 @@ import { config } from './config.js';
 import { $, $$, el } from './utils.js';
 
 const NAV_LINKS = [
-  ['#countdown', 'কাউন্টডাউন'],
-  ['#moments', 'মুহূর্ত'],
+  ['#reply', 'উত্তর'],
   ['#message', 'চিঠি'],
   ['#surprise', 'সারপ্রাইজ'],
-  ['#reply', 'উত্তর'],
-];
-
-// Desktop placement repeats every four photos.
-const CARD_LAYOUTS = [
-  { card: 'md:col-span-7', frame: 'aspect-[4/3]' },
-  { card: 'ml-10 md:ml-0 md:col-span-4 md:col-start-9 md:mt-32', frame: 'aspect-[4/5]' },
-  { card: 'mr-10 md:mr-0 md:col-span-4 md:col-start-2', frame: 'aspect-[4/5]' },
-  { card: 'md:col-span-6 md:col-start-7 md:mt-24', frame: 'aspect-[4/3]' },
 ];
 
 function renderNavigation() {
@@ -31,46 +21,6 @@ function renderNavigation() {
       list.append(item);
     }
   }
-}
-
-function renderMemories() {
-  const grid = $('#memory-grid');
-  config.memories.forEach((memory, index) => {
-    const layout = CARD_LAYOUTS[index % CARD_LAYOUTS.length];
-    const figure = el('figure', `memory ${layout.card}`);
-
-    const button = el(
-      'button',
-      `memory-frame group relative block w-full overflow-hidden rounded-[1.75rem] bg-dusk ${layout.frame} transition-[scale] duration-300 active:scale-[0.98] shadow-[0_30px_80px_-30px_rgb(217_167_255/.45)]`,
-    );
-    button.type = 'button';
-    button.dataset.index = index;
-    button.setAttribute('aria-label', `ছবি দেখো: ${memory.title}`);
-
-    // The wrapper takes the scroll drift, the image takes the hover zoom.
-    const drift = el('span', 'memory-drift absolute -inset-y-[7%] inset-x-0 block');
-    const image = el(
-      'img',
-      'size-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105',
-    );
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    image.alt = memory.alt || '';
-    image.src = memory.image;
-    drift.append(image);
-    button.append(
-      drift,
-      el('span', 'absolute inset-0 rounded-[inherit] ring-1 ring-white/15 ring-inset transition group-hover:ring-champagne/60'),
-    );
-
-    const caption = el('figcaption', 'mt-5 px-1');
-    caption.append(
-      el('p', 'font-semibold text-2xl sm:text-[1.75rem]', memory.title),
-      el('p', 'mt-1.5 text-mist', memory.caption),
-    );
-    figure.append(button, caption);
-    grid.append(figure);
-  });
 }
 
 /** Split a paragraph into word spans; *starred* words glow. */
@@ -122,13 +72,11 @@ export function renderContent() {
   const name = config.recipientName.trim();
   $('#reveal-name').textContent = name ? `তোমার জন্য, ${name}` : 'তোমার জন্য';
   $('#reveal-greeting').textContent = config.greeting;
-  $('[data-for-name]').textContent = name ? `${name}, আমরা পৌঁছে গেছি` : 'আমরা পৌঁছে গেছি';
   $('#gift-title').textContent = config.gift.title;
   $('#gift-message').textContent = config.gift.message;
   $('#scroll-hint-text').textContent = config.scrollHint;
   $('#footer-text').textContent = config.footer;
 
   renderNavigation();
-  renderMemories();
   renderLetter();
 }
